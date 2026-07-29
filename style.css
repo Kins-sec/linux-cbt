@@ -1,0 +1,898 @@
+*{
+    box-sizing:border-box;
+}
+
+
+body{
+
+    margin:0;
+
+    padding:20px;
+
+    background:#eef2f7;
+
+    font-family:
+    "맑은 고딕",
+    Arial,
+    sans-serif;
+
+}
+
+
+
+.container{
+
+    max-width:1100px;
+
+    margin:auto;
+
+    background:white;
+
+    padding:30px;
+
+    border-radius:15px;
+
+    box-shadow:
+    0 5px 25px rgba(0,0,0,0.1);
+
+}
+
+
+
+h1{
+
+    text-align:center;
+
+    margin-bottom:30px;
+
+}
+
+
+
+/* 상단 */
+
+.top{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    font-size:18px;
+
+    margin-bottom:20px;
+
+}
+
+
+
+#timer{
+
+    color:#dc3545;
+
+    font-weight:bold;
+
+}
+
+
+
+#scoreStatus{
+
+    font-weight:bold;
+
+}
+
+
+
+
+
+/* 진행률 */
+
+.progress-box{
+
+    margin-bottom:20px;
+
+}
+
+
+
+#progressText{
+
+    margin-bottom:8px;
+
+}
+
+
+
+.progress{
+
+    width:100%;
+
+    height:18px;
+
+    background:#ddd;
+
+    border-radius:10px;
+
+    overflow:hidden;
+
+}
+
+
+
+#progressBar{
+
+    height:100%;
+
+    width:0%;
+
+    background:#2563eb;
+
+    transition:0.3s;
+
+}
+
+
+
+
+
+
+/* 검색 */
+
+.search-box{
+
+    display:flex;
+
+    gap:10px;
+
+    margin-bottom:20px;
+
+}
+
+
+
+.search-box input{
+
+    flex:1;
+
+    padding:12px;
+
+    border:1px solid #ccc;
+
+    border-radius:8px;
+
+    font-size:16px;
+
+}
+
+
+
+
+
+
+/* 버튼 */
+
+button{
+
+    padding:10px 18px;
+
+    margin:5px;
+
+    border:none;
+
+    border-radius:8px;
+
+    background:#2563eb;
+
+    color:white;
+
+    cursor:pointer;
+
+    font-size:15px;
+
+}
+
+
+
+button:hover{
+
+    opacity:0.85;
+
+}
+
+
+
+
+
+
+/* 모드 */
+
+.mode{
+
+    text-align:center;
+
+    margin-bottom:20px;
+
+}
+
+
+
+
+
+
+/* 문제 번호 */
+
+#numberList{
+
+    position:fixed;
+
+    right:15px;
+
+    top:120px;
+
+    width:220px;
+
+    max-height:70vh;
+
+    overflow-y:auto;
+
+ overflow-x:hidden;
+
+    display:grid;
+
+    grid-template-columns:repeat(5, 1fr);
+
+    gap:8px;
+
+    padding:12px;
+
+    border:1px solid #ddd;
+
+    border-radius:10px;
+
+    background:white;
+
+    box-shadow:0 3px 15px rgba(0,0,0,0.1);
+
+}
+
+
+.number-btn{
+position:relative;
+
+    width:32px;
+
+    height:32px;
+
+    border-radius:8px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    background:#f1f5f9;
+
+    color:#334155;
+
+    cursor:pointer;
+
+    font-weight:600;
+
+    font-size:13px;
+
+    border:1px solid #dbe3ef;
+
+    transition:all 0.2s ease;
+
+    box-shadow:
+    0 2px 5px rgba(0,0,0,0.08);
+
+}
+
+
+
+.number-btn:hover{
+
+    background:#dbeafe;
+
+    transform:translateY(-2px);
+
+    box-shadow:
+    0 4px 8px rgba(0,0,0,0.15);
+
+}
+
+
+
+
+
+/* 현재 풀고 있는 문제 */
+
+.number-btn.active{
+
+    background:#2563eb;
+
+    color:white;
+
+    border-color:#2563eb;
+
+    transform:scale(1.08);
+
+    box-shadow:
+    0 4px 10px rgba(37,99,235,0.35);
+
+}
+
+
+
+
+
+/* 맞은 문제 */
+
+.number-btn.correct{
+
+    background:#22c55e;
+
+    color:white;
+
+    border-color:#22c55e;
+
+}
+
+
+
+
+
+/* 틀린 문제 */
+
+.number-btn.wrong{
+
+    background:#ef4444;
+
+    color:white;
+
+    border-color:#ef4444;
+
+}
+
+
+
+
+
+/* 즐겨찾기 */
+
+.number-btn.favorite::after{
+
+    content:"★";
+
+    position:absolute;
+
+    margin-top:-32px;
+
+    margin-left:28px;
+
+    font-size:11px;
+
+    color:#f59e0b;
+
+}
+
+
+
+
+
+
+
+/* 문제 */
+
+.question-box{
+
+    border:1px solid #ddd;
+
+    border-radius:12px;
+
+    padding:25px;
+
+}
+
+
+
+#number{
+
+    font-size:18px;
+
+    color:#555;
+
+}
+
+
+
+#question{
+
+    line-height:1.7;
+
+}
+
+
+
+
+
+
+/* 보기 */
+
+.choice{
+
+    padding:15px;
+
+    margin:10px 0;
+
+    border:1px solid #ddd;
+
+    border-radius:10px;
+
+    cursor:pointer;
+
+    transition:0.2s;
+
+}
+
+
+
+.choice:hover{
+
+    background:#eef6ff;
+
+}
+
+
+
+.choice.selected{
+
+    background:#2563eb;
+
+    color:white;
+
+    border-color:#2563eb;
+
+}
+
+
+
+.choice.correct-answer{
+
+    background:#28a745;
+
+    color:white;
+
+}
+
+
+
+.choice.wrong-answer{
+
+    background:#dc3545;
+
+    color:white;
+
+}
+
+
+
+.choice.locked{
+
+    cursor:not-allowed;
+
+}
+
+
+
+
+
+
+/* 정답 해설 */
+
+#feedback{
+
+    margin-top:20px;
+
+    padding:20px;
+
+    background:#f8f9fa;
+
+    border-radius:10px;
+
+    line-height:1.7;
+
+}
+
+
+
+.correct-text{
+
+    color:#28a745;
+
+    font-weight:bold;
+
+}
+
+
+
+.wrong-text{
+
+    color:#dc3545;
+
+    font-weight:bold;
+
+}
+
+
+
+
+
+/* 이동 버튼 */
+
+.buttons{
+
+    text-align:center;
+
+    margin-top:25px;
+
+}
+
+
+
+
+/* 결과 */
+
+#result{
+
+    margin-top:30px;
+
+    padding:20px;
+
+    text-align:center;
+
+    font-size:20px;
+
+    border-radius:10px;
+
+    background:#f8f9fa;
+
+}
+
+
+
+
+
+
+/* 기록 */
+
+#history{
+
+    margin-top:20px;
+
+    padding:20px;
+
+    background:#fafafa;
+
+    border-radius:10px;
+
+}
+
+
+
+
+@media(max-width:700px){
+
+    button{
+        width:auto;
+    }
+
+}
+
+/* 문제번호 접기 버튼 */
+
+#toggleNumberBtn{
+
+    position:fixed;
+
+    right:250px;
+
+    top:120px;
+
+    z-index:1000;
+
+    padding:8px 12px;
+
+    border-radius:8px;
+
+    background:#2563eb;
+
+    color:white;
+
+    border:none;
+
+    cursor:pointer;
+
+    font-size:13px;
+
+}
+
+
+#numberList.hide{
+
+    display:none;
+
+}
+
+
+#toggleNumberBtn.move{
+
+    right:20px;
+
+}
+
+#toast{
+
+    position:fixed;
+
+    top:50%;
+
+    left:50%;
+
+    transform:translate(-50%, -50%);
+
+    background:#2563eb;
+
+    color:white;
+
+    padding:15px 30px;
+
+    border-radius:12px;
+
+    font-size:18px;
+
+    font-weight:bold;
+
+    opacity:0;
+
+    transition:0.3s;
+
+    z-index:9999;
+
+    box-shadow:0 5px 20px rgba(0,0,0,0.2);
+
+}
+
+
+#toast.show{
+
+    opacity:1;
+
+}
+
+.history-item{
+
+    padding:15px;
+
+    margin:10px 0;
+
+    max-width:500px;
+
+    background:#f8fafc;
+
+    border-radius:10px;
+
+    border:1px solid #e2e8f0;
+
+    line-height:1.7;
+
+    text-align:left;
+
+}
+
+.history-buttons{
+
+    text-align:center;
+
+    margin-top:20px;
+
+}
+
+/* 메모 */
+
+.memo-box{
+
+    margin-top:20px;
+
+    padding:15px;
+
+    background:#f8fafc;
+
+    border:1px solid #e2e8f0;
+
+    border-radius:10px;
+
+}
+
+
+.memo-box h3{
+
+    margin-top:0;
+
+    margin-bottom:10px;
+
+}
+
+
+
+.memo-box textarea{
+
+    width:100%;
+
+    height:120px;
+
+    padding:12px;
+
+    border:1px solid #ccc;
+
+    border-radius:8px;
+
+    font-size:15px;
+
+    font-family:
+    "맑은 고딕",
+    Arial,
+    sans-serif;
+
+    resize:vertical;
+
+}
+
+/* 메모가 작성된 문제 번호 표시 */
+.number-btn.has-memo::before{
+    content:"📝";
+    position:absolute;
+    margin-top:-32px;
+    margin-left:-4px;
+    font-size:10px;
+}
+
+#question {
+    white-space: pre-line;
+}
+
+#feedback p {
+    white-space: pre-line;
+    line-height: 1.6;
+}
+
+#wrongCount{
+    margin:10px 0;
+    padding:8px;
+    background:#f5f5f5;
+    border-radius:8px;
+    font-size:14px;
+}
+
+#feedback p {
+    white-space: pre-line;
+    line-height: 1.6;
+}
+
+
+
+.answer-buttons,
+.favorite-buttons{
+    display:flex;
+    gap:10px;
+}
+
+.answer-buttons,
+.favorite-buttons{
+    display:flex;
+    justify-content:center;
+    gap:10px;
+}
+
+
+.answer-buttons button,
+.favorite-buttons button{
+    width:auto;
+    padding:10px 18px;
+}
+
+.answer-buttons,
+.favorite-buttons{
+    display:flex;
+    justify-content:center;
+    gap:5px;
+}
+
+
+.answer-buttons button,
+.favorite-buttons button{
+    width:120px;
+    height:40px;
+    padding:5px;
+    margin:5px;
+    font-size:14px;
+}
+
+.question-buttons{
+    text-align:center;
+}
+
+
+.answer-buttons,
+.favorite-buttons{
+    display:flex;
+    justify-content:center;
+    gap:10px;
+}
+
+
+.answer-buttons button,
+.favorite-buttons button{
+    width:120px;
+    padding:10px;
+}
+/* 문제 조작 버튼 정리 */
+
+.question-buttons{
+    margin-top:15px;
+    text-align:center;
+}
+
+
+.question-buttons button{
+    width:90px;
+    height:35px;
+    padding:5px;
+    margin:3px;
+    font-size:13px;
+}
+
+
+/* 이동 버튼 */
+
+.buttons{
+    text-align:center;
+    margin-top:15px;
+}
+
+
+.buttons button{
+    width:70px;
+    height:35px;
+    padding:5px;
+    margin:3px;
+    font-size:13px;
+}
+
+.question-buttons{
+    display:flex;
+    justify-content:center;
+    gap:5px;
+    margin-top:15px;
+}
+
+
+.question-buttons button{
+    width:90px;
+    height:35px;
+    padding:5px;
+    margin:0;
+    font-size:13px;
+}
+
+.check-buttons{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:10px;
+    margin:15px 0;
+}
+
+

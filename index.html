@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+
+<meta charset="UTF-8">
+
+<title>리눅스 CBT</title>
+
+<link rel="stylesheet" href="style.css">
+
+</head>
+
+
+<body>
+
+<div id="toast"></div>
+
+<div class="container">
+
+
+<h1>리눅스 CBT</h1>
+
+
+
+<!-- 상단 정보 -->
+
+<div class="top">
+
+
+<div id="timer">
+남은 시간 : 60:00
+</div>
+
+
+<div id="scoreStatus">
+
+정답 : 0 |
+오답 : 0
+
+</div>
+
+
+</div>
+
+
+
+
+
+<!-- 진행률 -->
+
+<div class="progress-box">
+
+
+<div id="progressText">
+
+문제 0 / 0
+
+</div>
+
+
+<div class="progress">
+
+<div id="progressBar">
+
+</div>
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+
+<!-- 검색 -->
+
+<div class="search-box">
+
+
+<input 
+id="searchInput"
+placeholder="문제 검색">
+
+
+<button onclick="searchQuestion()">
+
+검색
+
+</button>
+
+
+</div>
+
+<div class="history-buttons">
+
+<button onclick="showAnswerHistory()">
+
+📊 문제별 기록
+
+</button>
+
+
+<button onclick="showWrongRanking()">
+
+🔥 오답 TOP100
+
+</button>
+
+
+</div>
+
+<div id="answerHistoryBox">
+
+</div>
+
+<!-- 모드 -->
+
+<div class="mode">
+
+
+<button onclick="startMode('all')">
+
+전체 문제
+
+</button>
+
+
+<button onclick="startMode('random')">
+
+랜덤 문제
+
+</button>
+
+
+<button onclick="startMode('wrong')">
+
+오답 문제
+
+</button>
+
+
+<button onclick="startMode('favorite')">
+
+⭐ 즐겨찾기
+
+</button>
+
+
+</div>
+
+
+<div class="check-buttons">
+
+<button onclick="togglespecial(quizData[current].id)">
+✅ 체크
+</button>
+
+<button onclick="startMode('checked')">
+✅ 체크 문제
+</button>
+
+</div>
+<!-- 문제 번호 -->
+
+<button id="toggleNumberBtn" onclick="toggleNumberList()">
+     문제번호
+</button>
+
+
+<div id="numberList">
+
+
+</div>
+
+
+
+
+
+
+
+<!-- 문제 -->
+
+<div class="question-box">
+
+
+<div id="number">
+
+문제 번호
+
+</div>
+
+<div id="wrongCount">
+
+</div>
+
+<h2 id="question">
+
+문제 내용
+
+</h2>
+
+
+
+<div id="choices">
+
+보기
+
+</div>
+
+
+<!-- 메모 추가 -->
+<div class="memo-box">
+
+<h3>📝 메모</h3>
+
+<textarea 
+id="memo"
+placeholder="문제에 대한 메모를 입력하세요.">
+</textarea>
+
+</div>
+<!-- 메모 끝 -->
+
+
+<div class="question-buttons">
+
+
+<div class="answer-buttons">
+
+<button type="button" onclick="checkAnswer()">
+
+정답 확인
+
+</button>
+
+
+<button type="button" onclick="showExplain()">
+
+📖 해설 보기
+
+</button>
+
+</div>
+
+
+
+<div class="favorite-buttons">
+
+<button type="button" onclick="addFavorite()">
+
+⭐ 저장
+
+</button>
+
+
+<button type="button" onclick="removeFavorite()">
+
+⭐ 해제
+
+</button>
+
+</div>
+
+
+</div>
+
+
+
+<div id="feedback"></div>
+
+
+<!-- 이동 -->
+
+<div class="buttons">
+
+
+<button onclick="prevQuestion()">
+
+이전
+
+</button>
+
+
+<button onclick="nextQuestion()">
+
+다음
+
+</button>
+
+
+<button onclick="submitTest()">
+
+제출
+
+</button>
+
+
+</div>
+
+
+
+
+
+
+<!-- 결과 -->
+
+<div id="result">
+
+</div>
+
+
+
+
+
+<!-- 기록 -->
+
+<div id="history">
+
+
+</div>
+
+
+
+
+
+</div>
+
+
+
+
+
+<script src="questions.js"></script>
+
+<script src="storage.js"></script>
+
+<script src="ui.js"></script>
+
+<script src="app.js"></script>
+
+
+</body>
+
+</html>
